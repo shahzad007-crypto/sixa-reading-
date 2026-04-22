@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 6: The Rise of Visual Data - Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .correct-mark { color: #10b981; font-weight: bold; margin-left: 5px; }
+        .incorrect-mark { color: #ef4444; font-weight: bold; margin-left: 5px; }
+        .feedback { font-size: 0.85rem; color: #4b5563; font-style: italic; display: block; margin-top: 2px; }
+        .hidden { display: none; }
+        input[type="text"]:disabled, select:disabled { background-color: #f3f4f6; color: #1f2937; cursor: not-allowed; border-color: #d1d5db; }
+        .unanswered { border: 2px solid #ef4444 !important; background-color: #fff1f2; }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen p-4 md:p-8 font-sans">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+        
+        <!-- Header Section -->
+        <header class="bg-slate-800 text-white p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h1 class="text-xl md:text-2xl font-bold uppercase tracking-tight">Preparatory Studies Center</h1>
+                <span class="bg-slate-700 px-3 py-1 rounded text-xs font-semibold">GE3 - Unit 6</span>
+            </div>
+            <h2 class="text-lg opacity-90 border-b border-slate-600 pb-2 mb-4">Reading: The Rise of Visual Data</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm bg-slate-900/40 p-4 rounded-xl">
+                <div class="space-y-2">
+                    <label class="block text-slate-400 text-[10px] uppercase font-bold">Student Name</label>
+                    <input type="text" id="studentName" placeholder="Full Name" class="w-full p-2 rounded text-slate-900 outline-none focus:ring-2 focus:ring-blue-400 transition-all">
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-slate-400 text-[10px] uppercase font-bold">Group / Date</label>
+                    <input type="text" id="studentGroup" placeholder="Group & Date" class="w-full p-2 rounded text-slate-900 outline-none focus:ring-2 focus:ring-blue-400 transition-all">
+                </div>
+                <div class="md:col-span-2 mt-2 pt-2 border-t border-slate-700 flex justify-between items-center">
+                    <span class="text-slate-300 font-medium italic">Total Questions: 25</span>
+                    <div id="liveScore" class="font-bold text-yellow-400 text-lg">SCORE: -- / 25</div>
+                </div>
+            </div>
+        </header>
+
+        <form id="quizForm" class="p-6 space-y-10">
+            
+            <!-- Section 1: Headings -->
+            <section>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="bg-slate-800 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">1</span>
+                    <h3 class="text-lg font-bold text-slate-800 uppercase">Matching Headings</h3>
+                </div>
+                <p class="text-sm text-slate-500 mb-4 italic">Questions 1-5: Choose the correct heading (1-5) for each paragraph.</p>
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 mb-6 grid grid-cols-1 md:grid-cols-2 gap-2 text-sm font-medium text-slate-700">
+                    <p>1. Visualizing the Future</p>
+                    <p>2. The Power of Visuals</p>
+                    <p>3. The Pitfalls of Visual Data</p>
+                    <p>4. Why visual data is common today</p>
+                    <p>5. How charts can make information seem more credible</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="flex flex-col space-y-1">
+                        <label class="text-sm font-semibold">1. Paragraph A =</label>
+                        <select name="q1" data-answer="4" class="border p-2 rounded focus:ring-2 focus:ring-blue-400 outline-none transition-all">
+                            <option value="">-Select-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                        <div id="feedback-q1"></div>
+                    </div>
+                    <div class="flex flex-col space-y-1">
+                        <label class="text-sm font-semibold">2. Paragraph B =</label>
+                        <select name="q2" data-answer="2" class="border p-2 rounded focus:ring-2 focus:ring-blue-400 outline-none transition-all">
+                            <option value="">-Select-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                        <div id="feedback-q2"></div>
+                    </div>
+                    <div class="flex flex-col space-y-1">
+                        <label class="text-sm font-semibold">3. Paragraph D =</label>
+                        <select name="q3" data-answer="5" class="border p-2 rounded focus:ring-2 focus:ring-blue-400 outline-none transition-all">
+                            <option value="">-Select-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                        <div id="feedback-q3"></div>
+                    </div>
+                    <div class="flex flex-col space-y-1">
+                        <label class="text-sm font-semibold">4. Paragraph E =</label>
+                        <select name="q4" data-answer="3" class="border p-2 rounded focus:ring-2 focus:ring-blue-400 outline-none transition-all">
+                            <option value="">-Select-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                        <div id="feedback-q4"></div>
+                    </div>
+                    <div class="flex flex-col space-y-1">
+                        <label class="text-sm font-semibold">5. Paragraph I =</label>
+                        <select name="q5" data-answer="1" class="border p-2 rounded focus:ring-2 focus:ring-blue-400 outline-none transition-all">
+                            <option value="">-Select-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                        <div id="feedback-q5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: T/F/NG -->
+            <section>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="bg-slate-800 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">2</span>
+                    <h3 class="text-lg font-bold text-slate-800 uppercase">TRUE / FALSE / NOT GIVEN</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-slate-700 text-sm flex-grow pr-4">6. The human brain interprets concepts more slowly when presented visually.</span>
+                        <div class="flex flex-col items-end">
+                            <select name="q6" data-answer="F" class="border p-2 rounded w-32 focus:ring-2 focus:ring-blue-400 transition-all">
+                                <option value="">-Select-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                            </select>
+                            <div id="feedback-q6"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-slate-700 text-sm flex-grow pr-4">7. Alberto Cairo believes words alone are sufficient for effective communication.</span>
+                        <div class="flex flex-col items-end">
+                            <select name="q7" data-answer="F" class="border p-2 rounded w-32 focus:ring-2 focus:ring-blue-400 transition-all">
+                                <option value="">-Select-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                            </select>
+                            <div id="feedback-q7"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-slate-700 text-sm flex-grow pr-4">8. 96% of participants believed information more when a graph was included.</span>
+                        <div class="flex flex-col items-end">
+                            <select name="q8" data-answer="T" class="border p-2 rounded w-32 focus:ring-2 focus:ring-blue-400 transition-all">
+                                <option value="">-Select-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                            </select>
+                            <div id="feedback-q8"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-slate-700 text-sm flex-grow pr-4">9. Figure 2 proves that appearing on a magazine cover *causes* poor performance.</span>
+                        <div class="flex flex-col items-end">
+                            <select name="q9" data-answer="F" class="border p-2 rounded w-32 focus:ring-2 focus:ring-blue-400 transition-all">
+                                <option value="">-Select-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                            </select>
+                            <div id="feedback-q9"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-slate-700 text-sm flex-grow pr-4">10. Some visuals are deliberately designed to influence the viewer's opinion.</span>
+                        <div class="flex flex-col items-end">
+                            <select name="q10" data-answer="T" class="border p-2 rounded w-32 focus:ring-2 focus:ring-blue-400 transition-all">
+                                <option value="">-Select-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                            </select>
+                            <div id="feedback-q10"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-slate-700 text-sm flex-grow pr-4">11. Alberto Cairo believes designers can easily reach a completely neutral way of presenting data.</span>
+                        <div class="flex flex-col items-end">
+                            <select name="q11" data-answer="F" class="border p-2 rounded w-32 focus:ring-2 focus:ring-blue-400 transition-all">
+                                <option value="">-Select-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                            </select>
+                            <div id="feedback-q11"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Gap Fill -->
+            <section>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="bg-slate-800 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">3</span>
+                    <h3 class="text-lg font-bold text-slate-800 uppercase">Summary Completion</h3>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 mb-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-xs font-bold uppercase text-yellow-900">
+                    <span>interpret</span><span>milliseconds</span><span>data</span><span>credible</span><span>misleading</span><span>point</span>
+                </div>
+                <div class="leading-loose text-slate-800 bg-slate-50 p-6 border rounded-xl shadow-inner text-sm md:text-base">
+                    According to researchers at MIT, humans can (12) 
+                    <input type="text" name="q12" data-answer="interpret" class="border-b-2 border-slate-300 w-24 text-center outline-none bg-transparent font-semibold focus:border-blue-500"> 
+                    <span id="feedback-q12"></span>
+                    a visual image in only 13 (13) 
+                    <input type="text" name="q13" data-answer="milliseconds" class="border-b-2 border-slate-300 w-32 text-center outline-none bg-transparent font-semibold focus:border-blue-500"> 
+                    <span id="feedback-q13"></span>. 
+                    Including graphs in a document makes information seem more (14) 
+                    <input type="text" name="q14" data-answer="credible" class="border-b-2 border-slate-300 w-24 text-center outline-none bg-transparent font-semibold focus:border-blue-500"> 
+                    <span id="feedback-q14"></span> 
+                    to readers. However, visual (15) 
+                    <input type="text" name="q15" data-answer="data" class="border-b-2 border-slate-300 w-24 text-center outline-none bg-transparent font-semibold focus:border-blue-500"> 
+                    <span id="feedback-q15"></span> 
+                    can sometimes be (16) 
+                    <input type="text" name="q16" data-answer="misleading" class="border-b-2 border-slate-300 w-32 text-center outline-none bg-transparent font-semibold focus:border-blue-500"> 
+                    <span id="feedback-q16"></span> 
+                    if the scale is inappropriate or if it is designed to make a specific (17) 
+                    <input type="text" name="q17" data-answer="point" class="border-b-2 border-slate-300 w-24 text-center outline-none bg-transparent font-semibold focus:border-blue-500"> 
+                    <span id="feedback-q17"></span> 
+                    rather than present objective facts.
+                </div>
+            </section>
+
+            <!-- Section 4: One Word -->
+            <section>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="bg-slate-800 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">4</span>
+                    <h3 class="text-lg font-bold text-slate-800 uppercase">Sentence Completion</h3>
+                </div>
+                <div class="space-y-6">
+                    <div class="flex flex-col">
+                        <label class="text-sm text-slate-700">18. Visual data such as infographics are more <input type="text" name="q18" data-answer="prevalent" class="border-b-2 border-slate-300 w-32 text-center outline-none focus:border-blue-500 px-1"> today than ever before.</label>
+                        <div id="feedback-q18"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="text-sm text-slate-700">19. A chart can quickly <input type="text" name="q19" data-answer="conveys" class="border-b-2 border-slate-300 w-32 text-center outline-none focus:border-blue-500 px-1"> complex concepts, such as global warming.</label>
+                        <div id="feedback-q19"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="text-sm text-slate-700">20. Modern visualizations often use thousands of data <input type="text" name="q20" data-answer="points" class="border-b-2 border-slate-300 w-32 text-center outline-none focus:border-blue-500 px-1"> to show connections.</label>
+                        <div id="feedback-q20"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Multiple Choice -->
+            <section>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="bg-slate-800 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">5</span>
+                    <h3 class="text-lg font-bold text-slate-800 uppercase">Multiple Choice</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-sm font-semibold mb-2">21. In Figure 3, why does Drug A look much more effective than Drug B?</p>
+                        <select name="q21" data-answer="B" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-400">
+                            <option value="">-Select-</option>
+                            <option value="A">A. Because Drug A is more expensive.</option>
+                            <option value="B">B. Because the vertical axis only goes from 40 to 55 percent.</option>
+                            <option value="C">C. Because Drug B is not real.</option>
+                        </select>
+                        <div id="feedback-q21"></div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold mb-2">22. What does Mary Potter say the brain is doing all day long?</p>
+                        <select name="q22" data-answer="A" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-400">
+                            <option value="">-Select-</option>
+                            <option value="A">A. Trying to understand what we're looking at.</option>
+                            <option value="B">B. Memorizing long lists of text.</option>
+                            <option value="C">C. Thinking about colors.</option>
+                        </select>
+                        <div id="feedback-q22"></div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold mb-2">23. According to Geoff McGhee, new types of visuals use:</p>
+                        <select name="q23" data-answer="B" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-400">
+                            <option value="">-Select-</option>
+                            <option value="A">A. Thick black lines.</option>
+                            <option value="B">B. Thin, overlapping, and semi-transparent lines.</option>
+                            <option value="C">C. Hand-drawn sketches.</option>
+                        </select>
+                        <div id="feedback-q23"></div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold mb-2">24. Journalists worry that complex data art might:</p>
+                        <select name="q24" data-answer="B" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-400">
+                            <option value="">-Select-</option>
+                            <option value="A">A. Cost too much.</option>
+                            <option value="B">B. Confuse readers instead of enlightening them.</option>
+                            <option value="C">C. Break the computer.</option>
+                        </select>
+                        <div id="feedback-q24"></div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p class="text-sm font-semibold mb-2">25. The 3-D effect in modern visualizations allows viewers to:</p>
+                        <select name="q25" data-answer="C" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-400 md:max-w-md">
+                            <option value="">-Select-</option>
+                            <option value="A">A. Play a video game.</option>
+                            <option value="B">B. Print the data in 3D.</option>
+                            <option value="C">C. "See through" points to look at others behind.</option>
+                        </select>
+                        <div id="feedback-q25"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit Section -->
+            <div class="flex flex-col items-center py-10 border-t border-slate-100 space-y-4">
+                <div id="errorMsg" class="hidden text-red-600 font-bold bg-red-50 px-6 py-2 rounded-full border border-red-200 shadow-sm animate-pulse">
+                    Please answer all questions before submitting.
+                </div>
+                <button type="button" id="submitBtn" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 px-16 rounded-full shadow-lg transition-all active:scale-95 uppercase tracking-widest text-lg">
+                    Submit Assessment
+                </button>
+                
+                <div id="resultBox" class="hidden mt-8 text-center bg-slate-50 border-2 border-slate-800 p-8 rounded-2xl w-full max-w-sm shadow-2xl scale-110 transition-transform">
+                    <h5 class="text-xl font-bold text-slate-900 mb-2 uppercase">Assessment Result</h5>
+                    <div id="finalScore" class="text-6xl font-black text-slate-800 my-4 italic tracking-tighter">0 / 25</div>
+                    <div id="finalGrade" class="text-lg font-bold text-slate-500 uppercase">Grade: 0%</div>
+                    <p class="text-slate-400 mt-6 text-xs italic">Scroll up to see corrections.</p>
+                </div>
+            </div>
+        </form>
+
+        <footer class="bg-slate-50 p-6 text-center text-[10px] text-slate-400 font-bold uppercase tracking-[0.3em]">
+            PSC Information Design Module - Interactive Evaluation
+        </footer>
+    </div>
+
+    <script>
+        const quizForm = document.getElementById('quizForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultBox = document.getElementById('resultBox');
+        const finalScoreText = document.getElementById('finalScore');
+        const finalGradeText = document.getElementById('finalGrade');
+        const liveScore = document.getElementById('liveScore');
+        const errorMsg = document.getElementById('errorMsg');
+
+        submitBtn.addEventListener('click', () => {
+            const inputs = quizForm.querySelectorAll('input[name^="q"], select[name^="q"]');
+            let answered = 0;
+            let score = 0;
+            const total = 25;
+
+            // Reset unanswered styles
+            inputs.forEach(i => i.classList.remove('unanswered'));
+
+            inputs.forEach(input => {
+                const val = input.value.trim().toLowerCase();
+                if (val !== "") {
+                    answered++;
+                } else {
+                    input.classList.add('unanswered');
+                }
+            });
+
+            if (answered < total) {
+                errorMsg.classList.remove('hidden');
+                errorMsg.innerText = `Please answer all questions. (${total - answered} remaining)`;
+                errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // Logic for scoring and feedback
+            errorMsg.classList.add('hidden');
+            inputs.forEach(input => {
+                const name = input.name;
+                const val = input.value.trim().toLowerCase();
+                const correct = input.dataset.answer.toLowerCase();
+                const feedbackDiv = document.getElementById(`feedback-${name}`);
+                
+                const isCorrect = (val === correct);
+                if (isCorrect) score++;
+
+                const mark = document.createElement('span');
+                mark.className = isCorrect ? 'correct-mark' : 'incorrect-mark';
+                mark.innerText = isCorrect ? ' ✔' : ' ✘';
+
+                // Display Mark
+                if (input.tagName === 'INPUT') {
+                    // For text inputs in gap fill, insert after input
+                    if (feedbackDiv) feedbackDiv.appendChild(mark);
+                    else input.insertAdjacentElement('afterend', mark);
+                } else {
+                    // For selects
+                    input.insertAdjacentElement('afterend', mark);
+                }
+
+                // Show correction if wrong
+                if (!isCorrect) {
+                    const correction = document.createElement('span');
+                    correction.className = 'feedback';
+                    correction.innerText = `Correct: ${input.dataset.answer}`;
+                    if (feedbackDiv) feedbackDiv.appendChild(correction);
+                    else input.parentElement.appendChild(correction);
+                }
+
+                input.disabled = true;
+            });
+
+            // UI Final State
+            const percentage = Math.round((score / total) * 100);
+            finalScoreText.innerText = `${score} / ${total}`;
+            finalGradeText.innerText = `Grade: ${percentage}%`;
+            liveScore.innerText = `SCORE: ${score} / ${total}`;
+            resultBox.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+            
+            document.getElementById('studentName').disabled = true;
+            document.getElementById('studentGroup').disabled = true;
+
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
